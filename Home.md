@@ -1,8 +1,3 @@
-# GDST : Godot Drone Simulation thingy
+# Home
 
-## Motivation
-
-
-## Organisation
-
-![](res/img/gantts/general.svg)
+Under construction 🚧
