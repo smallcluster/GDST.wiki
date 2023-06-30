@@ -2,4 +2,4 @@
 
 Under construction 🚧
 
-[test](./Adding%20protocoles.md)
+[test](https://github.com/smallcluster/GDST/wiki/Adding-protocoles)
