@@ -1,8 +1,6 @@
-# Adding a custom protocol
-
 See exemple: [PDefault.gd](https://github.com/smallcluster/GDST/blob/main/Impl/PDefault.gd).
 
-## Initial setup
+# Initial setup
 
 Go to the `Impl` folder and create a new GDScript file with a new class inheriting from the base protocol like so:
 
@@ -37,11 +35,11 @@ static func build(id : int):
 
 ⚠️ Tests and list indexes must match.
 
-## Required overrides
+# Required overrides
 
 In your custom protocol class, you will have to define a few required information.
 
-### Base deployment
+## Base deployment
 
 Defines the radius from the base where the presence of a drone prohibits deploying a new drone.
 
@@ -50,7 +48,7 @@ func get_max_dist_from_base() -> float:
 	return my_dist
 ```
 
-### Movement distance
+## Movement distance
 
 Defines the maximum movement distance allowed for every drone, including the search team's drone.
 
@@ -59,7 +57,7 @@ func get_max_move_dist() -> float:
 	return my_dist
 ```
 
-### Default state
+## Default state
 
 Defines the default state which is used when reseting/switching protocols or loading tests.
 
@@ -78,7 +76,7 @@ func get_default_state() -> Dictionary:
 	}
 ```
 
-### Vision
+## Vision
 
 The simulator uses Godot's physics engine to query visible neighbours. You **must** define a collision shape representing a drone visibility zone.
 
@@ -87,7 +85,7 @@ func get_vision_shape() -> CollisionShape3D:
 	return my_collision_shape
 ```
 
-### Core algorithm : LOOK-COMPUTE-MOVE cycle
+## Core algorithm : LOOK-COMPUTE-MOVE cycle
 
 First all drones take a snapshot of their observable neighbours states which must be filtered here:
 
@@ -105,7 +103,7 @@ func compute(state : Dictionary, obs : Array, base_pos : Vector3) -> ExecReturn:
 
 ⚠️ If an instruction can fail (ex: choising at least one visible neighbour) or an unwanted condition is met, one should return in this scenario a `ExecReturn(true, "my error message", next_state)` to use the non-blocking error handler from the simulator instead of the Godot debugger.
 
-## Optional visualisation
+# Optional visualisation
 
 You can specify a set of meshes representing a drone vision shape, this set will be displayed for each drone if the `show vision` option is set by the user in the simulator UI.
 
