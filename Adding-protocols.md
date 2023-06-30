@@ -1,8 +1,10 @@
 # Adding a custom protocol
 
+See exemple: [PDefault.gd](https://github.com/smallcluster/GDST/blob/main/Impl/PDefault.gd).
 
 ## Initial setup
-Go to the `Impl` folder and create a new GDScript file with a new class inneriting from the base protocol like so:
+
+Go to the `Impl` folder and create a new GDScript file with a new class inheriting from the base protocol like so:
 
 ```gdscript
 extends Protocol
@@ -33,62 +35,81 @@ static func build(id : int):
 		assert(false, "Unknow protocol id: "+str(id))
 ```
 
-⚠️ Tests cases and list indexes must match.
+⚠️ Tests and list indexes must match.
 
 ## Required overrides
 
+In your custom protocol class, you will have to define a few required information.
 
-```gdscript
-func get_max_move_dist() -> float:
-	return 0.3
-```
+### Base deployment
+
+Defines the radius from the base where the presence of a drone prohibits deploying a new drone.
 
 ```gdscript
 func get_max_dist_from_base() -> float:
-	return 3 * 0.3
+	return my_dist
 ```
+
+### Movement distance
+
+Defines the maximum movement distance allowed for every drone, including the search team's drone.
+
+```gdscript
+func get_max_move_dist() -> float:
+	return my_dist
+```
+
+### Default state
+
+Defines the default state which is used when reseting/switching protocols or loading tests.
 
 ```gdscript
 func get_default_state() -> Dictionary:
 	return {
+		# REQUIRED STATES
 		"id": 0,
 		"active" : true,
 		"position": Vector3.ZERO,
-		
 		# GODOT SIMULATION SPECIFIC (to unload drone object)
-		"KILL" : false
+		"KILL" : false, 
+		# ADD YOUR STATES HERE:
+		"my_state" : my_default_value,
+		...
 	}
 ```
 
+### Vision 
+
+The simulator uses Godot's physics engine to query visible neighbours. You **must** define a collision shape representing a drone visibility zone.
+
 ```gdscript
 func get_vision_shape() -> CollisionShape3D:
-	var collision = CollisionShape3D.new()
-	collision.shape = SphereShape3D.new()
-	collision.shape.radius = 7*0.3
-	return collision
+	return my_collision_shape
 ```
+
+### Core algorithm : LOOK-COMPUTE-MOVE cycle
+
+First all drones take a snapshot of their observable neighbours states which must be filtered here:
 
 ```gdscript
 func look(state : Dictionary, neighbours : Array[Drone]) -> Array:
-	return []
+	return my_array_of_filtered_neighbours_states
 ```
+
+Then all drones compute their next state according to their previously defined observation:
 
 ```gdscript
 func compute(state : Dictionary, obs : Array, base_pos : Vector3) -> ExecReturn:
-	return ExecReturn.new(false, "", state)
+	return ExecReturn.new(false, "", next_state)
 ```
 
+⚠️ If an instruction can fail (ex: choising at least one visible neighbour) or an unwanted condition is met, one should return in this scenario a `ExecReturn(true, "my error message", next_state)` to use the non-blocking error handler from the simulator instead of the Godot debugger.
 
+## Optionnal visualisations
 
-
-
-## Visualisation
-
-You can specify a set of meshs representing a drone vision shape, this set will be displayed for each drone if the show vision option is set in the simulator.
+You can specify a set of meshes representing a drone vision shape, this set will be displayed for each drone if the `show vision` option is set by the user in the simulator UI.
 
 ```gdscript
 func get_vision_meshes() -> Array[MeshInstance3D]:
 	return [my_mesh1, my_mesh2, ...]
 ```
-
-See exemple in [PReturnO2_final](https://github.com/smallcluster/GDST/blob/main/Impl/PReturnO2_final.gd).
