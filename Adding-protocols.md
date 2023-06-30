@@ -105,7 +105,7 @@ func compute(state : Dictionary, obs : Array, base_pos : Vector3) -> ExecReturn:
 
 ⚠️ If an instruction can fail (ex: choising at least one visible neighbour) or an unwanted condition is met, one should return in this scenario a `ExecReturn(true, "my error message", next_state)` to use the non-blocking error handler from the simulator instead of the Godot debugger.
 
-## Optionnal visualisations
+## Optionnal visualisation
 
 You can specify a set of meshes representing a drone vision shape, this set will be displayed for each drone if the `show vision` option is set by the user in the simulator UI.
 
