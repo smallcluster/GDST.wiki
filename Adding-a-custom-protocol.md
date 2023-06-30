@@ -50,16 +50,16 @@ func get_max_dist_from_base() -> float:
 
 ## Movement distance
 
-Defines the maximum movement distance allowed for every drone, including the search team's drone.
+Defines the maximum movement distance allowed for the search team's drone.
 
 ```gdscript
 func get_max_move_dist() -> float:
 	return my_dist
 ```
 
-## Default state
+## States
 
-Defines the default state which is used when reseting/switching protocols or loading tests.
+Defines the default state which is used when resetting/switching protocols or loading tests.
 
 ```gdscript
 func get_default_state() -> Dictionary:
@@ -68,8 +68,7 @@ func get_default_state() -> Dictionary:
 		"id": 0,
 		"active" : true,
 		"position": Vector3.ZERO,
-		# GODOT SIMULATION SPECIFIC (to unload drone object)
-		"KILL" : false, 
+		"KILL" : false, # GODOT SIMULATION SPECIFIC (to unload drone object)
 		# ADD YOUR STATES HERE:
 		"my_state" : my_default_value,
 		...
@@ -78,7 +77,7 @@ func get_default_state() -> Dictionary:
 
 ## Vision
 
-The simulator uses Godot's physics engine to query visible neighbours. You **must** define a collision shape representing a drone visibility zone.
+The simulator uses Godot's physics engine to query visible neighbors. You **must** define a collision shape representing a drone visibility zone.
 
 ```gdscript
 func get_vision_shape() -> CollisionShape3D:
@@ -87,7 +86,7 @@ func get_vision_shape() -> CollisionShape3D:
 
 ## Core algorithm : LOOK-COMPUTE-MOVE cycle
 
-First all drones take a snapshot of their observable neighbours states which must be filtered here:
+First all drones take a snapshot of their observable neighbors states which must be filtered here:
 
 ```gdscript
 func look(state : Dictionary, neighbours : Array[Drone]) -> Array:
@@ -98,12 +97,21 @@ Then all drones compute their next state according to their previously defined o
 
 ```gdscript
 func compute(state : Dictionary, obs : Array, base_pos : Vector3) -> ExecReturn:
-	return ExecReturn.new(false, "", next_state)
+	var new_state = state.duplicate()
+	# COMPUTE NEW_STATE VALUES
+	# ...
+	return ExecReturn.new(false, "", new_state)
 ```
 
-⚠️ If an instruction can fail (ex: choising at least one visible neighbour) or an unwanted condition is met, one should return in this scenario a `ExecReturn(true, "my error message", next_state)` to use the non-blocking error handler from the simulator instead of the Godot debugger.
+⚠️ You have to manually calculate the new position yourself, for example:
 
-# Optional visualisation
+```gdscript
+new_state["position"] = pos + (new_pos - pos).normalized() * get_max_move_dist()
+```
+
+⚠️ If an instruction can fail (ex: choosing at least one visible neighbor) or an unwanted condition is met, one should return in this scenario a `ExecReturn(true, "my error message", next_state)` to use the non-blocking error handler from the simulator instead of the Godot debugger.
+
+# Optional visualization
 
 You can specify a set of meshes representing a drone vision shape, this set will be displayed for each drone if the `show vision` option is set by the user in the simulator UI.
 
