@@ -27,7 +27,7 @@ static func build(id : int):
 		return PReturnO2.new()
 	elif id == 3:
 		return PReturnO2_final.new()
-	elif id == 4:               # <- HERE
+	elif id == 4: # <- HERE
 		return MyProtocol.new() 
 	else:
 		assert(false, "Unknow protocol id: "+str(id))
