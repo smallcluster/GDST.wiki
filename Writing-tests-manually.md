@@ -18,7 +18,7 @@ A drone state is an object which requires at least 2 attributes:
 
 💡 If not specified, any other attribute used by the chosen protocol will be initialized by its default value.
 
-# Parametrizing positions
+# Parameterizing positions
 
 
 # Example
