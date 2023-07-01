@@ -1,4 +1,4 @@
-### **<p align="center">🚨 Simulator's source code access is required to create a custom protocol 🚨</p>**
+**<p align="center">🚨 Simulator's source code access is required to create a custom protocol 🚨</p>**
 
 See exemple: [PDefault.gd](https://github.com/smallcluster/GDST/blob/main/Impl/PDefault.gd).
 
