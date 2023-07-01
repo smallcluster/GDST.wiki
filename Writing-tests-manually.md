@@ -20,6 +20,7 @@ A drone state is an object which requires at least 2 attributes:
 
 # Parameterizing positions
 
+You can express a position component relative to the protocol's maximum movement distance by using a string parameterized with the letter $D$ (ex: `"8 * D + 4"`).
 
 # Example
 
