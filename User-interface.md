@@ -112,9 +112,9 @@ Perspective camera on image (a) vs top-down camera on image (b).
 
 # Timeline
 
-The timeline provides controls to pause, resume and reset the simulation. It also records simulation *frames*, that is a simulation step which provoked a system change compared to the previous step (ex: drone motion, drone state modification, ...).
+The timeline provides controls to pause, resume and reset the simulation. It also records simulation *frames*: a simulation step which provoked a system change compared to the previous step (ex: drone motion, drone state modification, ...).
 
-Dragging the cursor in the timeline's frame widget allows you to step back the simulation or directly jump back in time.
+Dragging the cursor in the timeline's frame widget allows you to step back/forward the simulation or directly jump back in time.
 
 ⚠️ Currently, it's impossible to *resume* or *play forward* the simulation from a past frame. The simulation will always start from the last recorded frame.
 
