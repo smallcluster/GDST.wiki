@@ -33,6 +33,12 @@ Inactive drones and UI panels visibility can be toggled in the *view menu*.
 
 # 3D view
 
+<p align="center">
+    <img src="res/img/Interface/3d_view.png"/>
+</p>
+
+The 3D view renders the simulation (drones, base, search team's target position) while providing tools and helpers to navigate and interact with the scene.
+
 ## Toolbar
 
 A toolbar is located in the upper-left corner:
@@ -46,7 +52,7 @@ A toolbar is located in the upper-left corner:
     <img src="res/img/Interface/target.png"/>
 </p>
 
-Sets the location of the search team's target position.
+Sets the location of the search team's target position on the ground.
 
 ### Camera controls
 
@@ -68,7 +74,7 @@ Navigation tools are also mapped to keyboard + mouse combos:
 - *Middle mouse + shift*: pan view
 - *Scroll wheel*: zoom in/out
 
-## Visualization
+## Visualizations
 
 <p align="center">
     <img src="res/img/Interface/visuals.png" width="400px"/>&nbsp;
