@@ -98,7 +98,7 @@ Drone vision rendering disabled on image (a) vs enabled on image (b).
 
 Perspective camera on image (a) vs top-down camera on image (b).
 
-💡 Rotating the top-down camera automatically switch to the perspective camera.
+💡 Rotating the camera will automatically switch to the perspective camera.
 
 # Timeline
 # Simulation options
