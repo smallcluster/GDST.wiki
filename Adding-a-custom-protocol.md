@@ -37,6 +37,8 @@ static func build(id : int):
 
 ⚠️ Tests and list indexes must match.
 
+⚠️ Protocol name has to be unique.
+
 # Required overrides
 
 In your custom protocol class, you will have to define a few required information.
