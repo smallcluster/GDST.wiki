@@ -18,7 +18,7 @@ The simulator is composed of 4 main components:
     <img src="res/img/Interface/preferences.png"/>
 </p>
 
-The *preference menu* has a few options to improve rendering performances:
+The *preferences menu* has a few options to improve rendering performances:
 
 - **Shadows**: toggle shadow rendering 
 - **Antialiasing**: toggle antialiasing (MSAA 4x + FXAA)
@@ -33,11 +33,57 @@ Inactive drones and UI panels visibility can be toggled in the *view menu*.
 
 # 3D view
 
-## Moving the search team's target position
+## Toolbar
 
-## Navigation
+A toolbar is located in the upper-left corner:
+
+- A selected tool is always bound to the *left mouse*
+- A tool action is relative to the hovered **ground position** by the mouse cursor
+
+### Moving the search team's target position
+
+<p align="center">
+    <img src="res/img/Interface/target.png"/>
+</p>
+
+Sets the location of the search team's target position.
+
+### Camera controls
+
+<p align="center">
+    <img src="res/img/Interface/pan.png"/>&nbsp;
+    <img src="res/img/Interface/zoom.png"/>&nbsp;
+    <img src="res/img/Interface/rotate.png"/>
+</p>
+
+Some tools are provided to control the camera:
+
+- View panning
+- Zoom in/out
+- Rotate camera
+
+Navigation tools are also mapped to keyboard + mouse combos:
+
+- *Middle mouse*: rotate view
+- *Middle mouse + shift*: pan view
+- *Scroll wheel*: zoom in/out
 
 ## Visualization
+
+### Toggle drone vision
+
+<p align="center">
+    <img src="res/img/Interface/no_vision.png" width="400px"/>&nbsp;
+    <img src="res/img/Interface/vision.png" width="400px"/>
+</p>
+
+### Perspective / top-down view switch
+
+<p align="center">
+    <img src="res/img/Interface/3d.png" width="170px"/>&nbsp;
+    <img src="res/img/Interface/2d.png" width="170px"/>
+</p>
+
 
 # Timeline
 # Simulation options
