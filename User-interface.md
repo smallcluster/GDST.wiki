@@ -1,8 +1,6 @@
 
 # Overview
 
-![](res/img/Interface/overview.png)
-
 The simulator is composed of 4 main components:
 
 - Menu bar
@@ -11,33 +9,37 @@ The simulator is composed of 4 main components:
 - Simulation options
 - Timeline
 
+![](res/img/Interface/overview.png)
+
 # Menu bar
 ## Rendering performance/quality
 
-<p align="center">
-    <img src="res/img/Interface/preferences.png"/>
-</p>
 
 The *preferences menu* has a few options to improve rendering performances:
 
 - **Shadows**: toggle shadow rendering 
 - **Antialiasing**: toggle antialiasing (MSAA 4x + FXAA)
 
+<p align="center">
+    <img src="res/img/Interface/preferences.png"/>
+</p>
+
 ## Toggle UI panels
+
+Inactive drones and UI panels visibility can be toggled in the *view menu*.
 
 <p align="center">
     <img src="res/img/Interface/view.png"/>
 </p>
 
-Inactive drones and UI panels visibility can be toggled in the *view menu*.
-
 # 3D view
+
+The 3D view renders the simulation (drones, base, search team's target position) while providing tools and helpers to navigate and interact with the scene.
+
 
 <p align="center">
     <img src="res/img/Interface/3d_view.png"/>
 </p>
-
-The 3D view renders the simulation (drones, base, search team's target position) while providing tools and helpers to navigate and interact with the scene.
 
 ## Toolbar
 
@@ -76,15 +78,15 @@ Navigation tools are also mapped to keyboard + mouse combos:
 
 ## Visualizations
 
-<p align="center">
-    <img src="res/img/Interface/visuals.png" width="400px"/>&nbsp;
-</p>
-
 Visualization options are located in the upper-left corner:
 
 - Toggle drone vision rendering
 - Toggle top-down/perspective camera
 - Reset camera
+
+<p align="center">
+    <img src="res/img/Interface/visuals.png" width="400px"/>&nbsp;
+</p>
 
 ### Drone vision
 
@@ -97,6 +99,8 @@ Drone vision rendering disabled on image (a) vs enabled on image (b).
 
 ### Perspective / top-down camera
 
+💡 Rotating the camera will automatically switch to the perspective camera.
+
 <p align="center">
     <img src="res/img/Interface/3d.png" width="400px"/>&nbsp;
     <img src="res/img/Interface/2d.png" width="400px"/>
@@ -104,9 +108,26 @@ Drone vision rendering disabled on image (a) vs enabled on image (b).
 
 Perspective camera on image (a) vs top-down camera on image (b).
 
-💡 Rotating the camera will automatically switch to the perspective camera.
+
 
 # Timeline
+
+The timeline provides controls to pause, resume and reset the simulation. It also records simulation *frames*, that is a simulation step which provoked a system change compared to the previous step (ex: drone motion, drone state modification, ...).
+
+Dragging the cursor in the timeline's frame widget allows you to step back the simulation or directly jump back in time.
+
+⚠️ Currently, it's impossible to *resume* or *play forward* the simulation from a past frame. The simulation will always start from the last recorded frame.
+
+<p align="center">
+    <img src="res/img/Interface/timeline.png"/>
+</p>
+
+⚠️ Due to performance reasons, the timeline is disabled while a new frame is recorded as shown here:
+
+<p align="center">
+    <img src="res/img/Interface/timeline_down.png" width="400px"/>
+</p>
+
 # Simulation options
 
 ## Switching protocols
