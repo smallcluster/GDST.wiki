@@ -122,7 +122,7 @@ Dragging the cursor in the timeline's frame widget allows you to step back/forwa
     <img src="res/img/Interface/timeline.png"/>
 </p>
 
-⚠️ Due to performance reasons, the timeline is disabled while a new frame is recorded as shown here:
+⚠️ Due to UI performance reasons, the timeline is disabled while a new frame is recorded as shown here:
 
 <p align="center">
     <img src="res/img/Interface/timeline_down.png" width="400px"/>
@@ -130,10 +130,67 @@ Dragging the cursor in the timeline's frame widget allows you to step back/forwa
 
 # Simulation options
 
-## Switching protocols
+<p align="center">
+    <img src="res/img/Interface/sim_opt.png" />
+</p>
+
+Here are a few options and actions for the simulator:
+
+- *Kill Inactive*: remove inactive drones from the system
+- *Graph display*: for each drone draw a link to its visible neighbors of lower id
+- *Protocol*: switches to a different protocol (and tries to auto migrate drone states). See how you can add [your own protocol here](https://github.com/smallcluster/GDST/wiki/Adding-a-custom-protocol).
+- *Movement time*: how much time a drone's movement animation takes. 
+
+
+⚠️ Protocol switching **will reset the timeline**.
+
+💡 Setting *Movement time* to *0ms* will disable animated motion (max speed).
+
+⚠️ *Graph display* is currently only accurate for protocol *PReturnO2_final*.
+
+⚠️ For now, the simulator is locked at a maximum of 60 steps/s because drones use the Godot's physics system to query their neighbors during a fixed physics update.
 
 # Inspecting drone states
 
-# Saving and loading tests
+<p align="center">
+    <img src="res/img/Interface/inspector.png" />
+</p>
+
+The left panel allows you to inspect the state of every drone for each frame of the simulation.
+
+# Tests
+
+All tests operations (saving and loading) happens in the specified folder given to the *Test directory path*.
+
+<p align="center">
+    <img src="res/img/Interface/test_path.png" />
+</p>
+
+## Creation
+
+<p align="center">
+    <img src="res/img/Interface/test_saving.png" />
+</p>
+
+The bottom part of the test panel allows you to export the current frame as a test in the *Test directory path*. A test is written in a readable JSON format, see how you can [write tests manually here](https://github.com/smallcluster/GDST/wiki/Writing-tests-manually).
+
+A test will register from the selected frame:
+
+- The current protocol
+- The search team's target position
+- All drones states
+
+💡 Checking *position relative to D* will format all coordinates with an expression string parametrized by the drone's maximum movement distance. See [write tests manually here](https://github.com/smallcluster/GDST/wiki/Writing-tests-manually).
+
+
+## Loading
+
+To load a test, simply use the right arrow next to its name.
+
+<p align="center">
+    <img src="res/img/Interface/test_loading.png" />
+</p>
+
+💡 the list can be refreshed by clicking on the button next to the *Test directory path*.
 
 # Exceptions handling
