@@ -51,16 +51,16 @@ Sets the location of the search team's target position.
 ### Camera controls
 
 <p align="center">
-    <img src="res/img/Interface/pan.png"/>&nbsp;
-    <img src="res/img/Interface/zoom.png"/>&nbsp;
-    <img src="res/img/Interface/rotate.png"/>
+    (a)<img src="res/img/Interface/pan.png"/>&nbsp;
+    (b)<img src="res/img/Interface/zoom.png"/>&nbsp;
+    (c)<img src="res/img/Interface/rotate.png"/>
 </p>
 
 Some tools are provided to control the camera:
 
-- View panning (image 1)
-- Zoom in/out (image 2)
-- Rotate camera (image 3)
+- View panning (a)
+- Zoom in/out (b)
+- Rotate camera (c)
 
 Navigation tools are also mapped to keyboard + mouse combos:
 
@@ -80,20 +80,25 @@ Visualization options are located in the upper-left corner:
 - Toggle top-down/perspective camera
 - Reset camera
 
-### Toggle drone vision
+### Drone vision
 
 <p align="center">
-    <img src="res/img/Interface/no_vision.png" width="400px"/>&nbsp;
-    <img src="res/img/Interface/vision.png" width="400px"/>
+    (a)<img src="res/img/Interface/no_vision.png" width="400px"/>&nbsp;
+    (b)<img src="res/img/Interface/vision.png" width="400px"/>
 </p>
 
-### Perspective / top-down view switch
+Drone vision rendering disabled on image (a) vs enabled on image (b).
+
+### Perspective / top-down camera
 
 <p align="center">
     <img src="res/img/Interface/3d.png" width="400px"/>&nbsp;
     <img src="res/img/Interface/2d.png" width="400px"/>
 </p>
 
+Perspective camera on image (a) vs top-down camera on image (b).
+
+💡 Rotating the top-down camera automatically switch to the perspective camera.
 
 # Timeline
 # Simulation options
