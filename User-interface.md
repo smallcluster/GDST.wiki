@@ -1,7 +1,7 @@
 
 # Overview
 
-The simulator is composed of 4 main components:
+The simulator is composed of 5 main components:
 
 - Menu bar
 - 3D view
