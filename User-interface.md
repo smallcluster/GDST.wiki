@@ -58,9 +58,9 @@ Sets the location of the search team's target position.
 
 Some tools are provided to control the camera:
 
-- View panning
-- Zoom in/out
-- Rotate camera
+- View panning (image 1)
+- Zoom in/out (image 2)
+- Rotate camera (image 3)
 
 Navigation tools are also mapped to keyboard + mouse combos:
 
@@ -69,6 +69,16 @@ Navigation tools are also mapped to keyboard + mouse combos:
 - *Scroll wheel*: zoom in/out
 
 ## Visualization
+
+<p align="center">
+    <img src="res/img/Interface/visuals.png" width="400px"/>&nbsp;
+</p>
+
+Visualization options are located in the upper-left corner:
+
+- Toggle drone vision rendering
+- Toggle top-down/perspective camera
+- Reset camera
 
 ### Toggle drone vision
 
@@ -80,8 +90,8 @@ Navigation tools are also mapped to keyboard + mouse combos:
 ### Perspective / top-down view switch
 
 <p align="center">
-    <img src="res/img/Interface/3d.png" width="170px"/>&nbsp;
-    <img src="res/img/Interface/2d.png" width="170px"/>
+    <img src="res/img/Interface/3d.png" width="400px"/>&nbsp;
+    <img src="res/img/Interface/2d.png" width="400px"/>
 </p>
 
 
