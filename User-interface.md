@@ -102,8 +102,8 @@ Drone vision rendering disabled on image (a) vs enabled on image (b).
 💡 Rotating the camera will automatically switch to the perspective camera.
 
 <p align="center">
-    <img src="res/img/Interface/3d.png" width="400px"/>&nbsp;
-    <img src="res/img/Interface/2d.png" width="400px"/>
+    (a)<img src="res/img/Interface/3d.png" width="400px"/>&nbsp;
+    (b)<img src="res/img/Interface/2d.png" width="400px"/>
 </p>
 
 Perspective camera on image (a) vs top-down camera on image (b).
@@ -194,3 +194,14 @@ To load a test, simply use the right arrow next to its name.
 💡 the list can be refreshed by clicking on the button next to the *Test directory path*.
 
 # Exceptions handling
+
+If a protocol raises an exception, the simulation stops and the current simulation step is discarded. An error message (a) is then shown in a popup window alongside the calculated drone state (b) that raised the exception:
+
+<p align="center">
+    (a)<img src="res/img/Interface/error_msg.png" width="250px"/>&nbsp;
+    (b)<img src="res/img/Interface/error_state.png" width="250px"/>
+</p>
+
+💡 This popup doesn't block inputs, which means you can still move the camera around, interact, ...
+
+⚠️ Switching to another protocol or to a previous frame in the timeline will automatically close this popup.
